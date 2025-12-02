@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU Informal Groups - Ukraine Crisis Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: var(--line-height-normal);
+    font-size: var(--font-size-base);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-card-border);
+    padding: var(--space-24) var(--space-32);
+}
+
+.app-header h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-8);
+}
+
+.app-header p {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+}
+
+.sidebar {
+    width: 280px;
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-card-border);
+    padding: var(--space-24);
+    overflow-y: auto;
+}
+
+.filters-section {
+    margin-bottom: var(--space-32);
+}
+
+.filter-group {
+    margin-bottom: var(--space-24);
+}
+
+.filter-label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-8);
+}
+
+.search-input {
+    width: 100%;
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+}
+
+.date-range-container {
+    margin-top: var(--space-8);
+}
+
+.date-range-slider {
+    width: 100%;
+    margin-top: var(--space-8);
+}
+
+.date-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-4);
+}
+
+.checkbox-group, .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.checkbox-item, .radio-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.checkbox-item input, .radio-item input {
+    cursor: pointer;
+}
+
+.checkbox-item label, .radio-item label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.select-input {
+    width: 100%;
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.content-area {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.tabs {
+    display: flex;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-card-border);
+    padding: 0 var(--space-32);
+    gap: var(--space-4);
+}
+
+.tab {
+    padding: var(--space-16) var(--space-20);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab:hover {
+    color: var(--color-text);
+    background-color: var(--color-secondary);
+}
+
+.tab.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.tab-content {
+    padding: var(--space-32);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-16);
+    margin-bottom: var(--space-32);
+}
+
+.stat-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-20);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-8);
+}
+
+.stat-value {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.groups-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+}
+
+.group-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-20);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+}
+
+.group-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-12);
+    cursor: pointer;
+}
+
+.group-title {
+    flex: 1;
+}
+
+.group-name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+}
+
+.group-date {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.expand-icon {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    transition: transform 0.2s;
+}
+
+.expand-icon.expanded {
+    transform: rotate(180deg);
+}
+
+.group-meta {
+    display: flex;
+    gap: var(--space-12);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-12);
+}
+
+.scope-badge {
+    display: inline-block;
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.scope-security { background-color: var(--color-bg-1); color: #1e40af; }
+.scope-diplomacy { background-color: var(--color-bg-3); color: #15803d; }
+.scope-energy { background-color: var(--color-bg-2); color: #b45309; }
+.scope-food { background-color: var(--color-bg-5); color: #6b21a8; }
+.scope-human { background-color: var(--color-bg-4); color: #b91c1c; }
+.scope-reforms { background-color: var(--color-bg-8); color: #0e7490; }
+
+.composition-badge {
+    display: inline-block;
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.group-countries {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.group-details {
+    margin-top: var(--space-16);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--color-card-border-inner);
+    display: none;
+}
+
+.group-details.visible {
+    display: block;
+}
+
+.countries-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+}
+
+.country-tag {
+    padding: var(--space-4) var(--space-12);
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+}
+
+.chart-container {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    margin-bottom: var(--space-24);
+    height: 500px;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 420px;
+}
+
+.scope-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-16);
+    margin-top: var(--space-24);
+}
+
+.scope-item {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-20);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.scope-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.scope-item-name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.scope-item-count {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.no-results {
+    text-align: center;
+    padding: var(--space-32);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+}
+
+.country-bar {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    padding: var(--space-12);
+    margin-bottom: var(--space-8);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.country-bar:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+}
+
+.country-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-8);
+}
+
+.country-name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.country-count {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.country-bar-fill {
+    height: 8px;
+    background-color: var(--color-primary);
+    border-radius: var(--radius-sm);
+    transition: width 0.3s;
+}
+
+.clear-filters-btn {
+    width: 100%;
+    padding: var(--space-8);
+    background-color: var(--color-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.clear-filters-btn:hover {
+    background-color: var(--color-secondary-hover);
+}
+
+.active-filters {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-16);
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--color-card-border);
+    }
+    
+    .tabs {
+        overflow-x: auto;
+        padding: 0 var(--space-16);
+    }
+    
+    .tab-content {
+        padding: var(--space-16);
+    }
+    
+    .app-header {
+        padding: var(--space-16);
+    }
+    
+    .chart-container {
+        height: 400px;
+    }
+    
+    .chart-wrapper {
+        height: 320px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>EU Informal Groups Dashboard</h1>
+            <p>Ukraine Crisis Response (February 2022 - November 2024)</p>
+        </header>
+        
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="filters-section">
+                    <h3 style="margin-bottom: var(--space-16); font-size: var(--font-size-lg);">Filters &amp; Search</h3>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Search Groups</label>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search by name or country...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Date Range</label>
+                        <div class="date-range-container">
+                            <input type="range" id="dateRangeStart" class="date-range-slider" min="0" max="34" value="0">
+                            <input type="range" id="dateRangeEnd" class="date-range-slider" min="0" max="34" value="34">
+                            <div class="date-labels">
+                                <span>Feb 2022</span>
+                                <span>Nov 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Scope</label>
+                        <div class="checkbox-group" id="scopeFilters">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="scope-security" value="Security and Defence" checked>
+                                <label for="scope-security">Security &amp; Defence</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="scope-diplomacy" value="Diplomacy and Negotiations" checked>
+                                <label for="scope-diplomacy">Diplomacy</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="scope-energy" value="Energy" checked>
+                                <label for="scope-energy">Energy Security</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="scope-food" value="Food Security" checked>
+                                <label for="scope-food">Food Security</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="scope-human" value="Human Rights" checked>
+                                <label for="scope-human">Human Rights</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="scope-reforms" value="EU Institutional Reforms" checked>
+                                <label for="scope-reforms">EU Reforms</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Composition</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="comp-all" name="composition" value="all" checked>
+                                <label for="comp-all">All</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="comp-exclusive" name="composition" value="Exclusive Club">
+                                <label for="comp-exclusive">Exclusive Club</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="comp-open" name="composition" value="Open">
+                                <label for="comp-open">Open</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Country</label>
+                        <select id="countryFilter" class="select-input">
+                            <option value="all">All Countries</option>
+                        </select>
+                    </div>
+                    
+                    <button class="clear-filters-btn" onclick="clearAllFilters()">Clear All Filters</button>
+                    <div class="active-filters" id="activeFiltersCount"></div>
+                </div>
+            </aside>
+            
+            <main class="content-area">
+                <nav class="tabs">
+                    <button class="tab active" data-tab="overview">Overview</button>
+                    <button class="tab" data-tab="timeline">Timeline</button>
+                    <button class="tab" data-tab="countries">Country Analysis</button>
+                    <button class="tab" data-tab="scopes">Scope Analysis</button>
+                    <button class="tab" data-tab="groups">All Groups</button>
+                </nav>
+                
+                <div class="tab-content">
+                    <div class="tab-panel active" id="overview-panel">
+                        <div class="stats-grid" id="statsGrid"></div>
+                        <div class="chart-container">
+                            <h3 style="margin-bottom: var(--space-16);">Groups Established Over Time</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="timelineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="timeline-panel">
+                        <h2 style="margin-bottom: var(--space-24);">Chronological Timeline</h2>
+                        <div class="groups-timeline" id="timelineGroups"></div>
+                    </div>
+                    
+                    <div class="tab-panel" id="countries-panel">
+                        <h2 style="margin-bottom: var(--space-24);">Country Participation Analysis</h2>
+                        <div class="chart-container">
+                            <h3 style="margin-bottom: var(--space-16);">Groups per Country</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="countryChart"></canvas>
+                            </div>
+                        </div>
+                        <div id="countryBars"></div>
+                    </div>
+                    
+                    <div class="tab-panel" id="scopes-panel">
+                        <h2 style="margin-bottom: var(--space-24);">Scope Distribution Analysis</h2>
+                        <div class="chart-container">
+                            <h3 style="margin-bottom: var(--space-16);">Groups by Scope</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="scopeChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="scope-list" id="scopeList"></div>
+                    </div>
+                    
+                    <div class="tab-panel" id="groups-panel">
+                        <h2 style="margin-bottom: var(--space-24);">All Groups Details</h2>
+                        <div class="groups-timeline" id="allGroups"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        // Data
+        const groupsData = [
+            {id: 1, date: "2022-02", name: "Mediation efforts", countries: ["France", "Germany"], composition: "Exclusive Club", scope: "Diplomacy and Negotiations"},
+            {id: 2, date: "2022-02", name: "10-point plan for Ukraine", countries: ["Poland", "Czechia", "Slovenia"], composition: "Exclusive Club", scope: "Diplomacy; Security and Defence"},
+            {id: 3, date: "2022-06", name: "Enhanced cooperation", countries: ["France", "Germany", "Italy"], composition: "Exclusive Club", scope: "Diplomacy and Negotiations"},
+            {id: 4, date: "2022-08", name: "Baltic Countries Energy Security Cooperation", countries: ["Denmark", "Estonia", "Germany", "Latvia", "Lithuania", "Poland"], composition: "Exclusive Club", scope: "Energy Security"},
+            {id: 5, date: "2022-11", name: "Grain from Ukraine Initiative", countries: ["Austria", "France", "Germany", "Italy", "Netherlands", "Poland"], composition: "Open", scope: "Food Security"},
+            {id: 6, date: "2022-11", name: "G7+Ukraine Energy Coordination Group", countries: ["Bulgaria", "Czechia", "Estonia", "France", "Germany", "Italy", "Latvia", "Lithuania", "Poland", "Romania", "Slovakia", "Sweden"], composition: "Open", scope: "Energy Infrastructure"},
+            {id: 7, date: "2023-01", name: "Coalition for Special Tribunal on Crime of Aggression", countries: ["Austria", "Czechia", "Estonia", "Finland", "France", "Germany", "Greece", "Latvia", "Lithuania", "Luxembourg", "Netherlands", "Poland", "Romania", "Slovakia", "Slovenia"], composition: "Open", scope: "Human Rights"},
+            {id: 8, date: "2023-01", name: "Enhanced Cooperation (Baltic+Poland)", countries: ["Estonia", "Latvia", "Lithuania", "Poland"], composition: "Open", scope: "Security and Defence"},
+            {id: 9, date: "2023-01", name: "Lublin Triangle", countries: ["Lithuania", "Poland"], composition: "Exclusive Club", scope: "Security and Defence"},
+            {id: 10, date: "2023-05", name: "Groups of Friends of QMV", countries: ["Germany", "Belgium", "Luxembourg", "Netherlands", "Romania", "Slovenia", "Spain"], composition: "Open", scope: "EU Institutional Reforms"},
+            {id: 11, date: "2023-07", name: "Airforce Capability Coalition for Ukraine", countries: ["Denmark", "Netherlands"], composition: "Open", scope: "Security and Defence"},
+            {id: 12, date: "2023-07", name: "F-16 Training Coalition", countries: ["Belgium", "Denmark", "Greece", "Luxembourg", "Poland", "Portugal", "Romania", "Sweden", "Netherlands"], composition: "Open", scope: "Security and Defence"},
+            {id: 13, date: "2023-07", name: "De-Mining Coalition", countries: ["Estonia", "Greece", "Lithuania", "Spain"], composition: "Open", scope: "Security and Defence"},
+            {id: 14, date: "2023-09", name: "Nordic-Baltic Cooperation Agreement", countries: ["Denmark", "Estonia", "Finland", "Latvia", "Lithuania", "Sweden"], composition: "Exclusive Club", scope: "Security and Defence"},
+            {id: 15, date: "2023-09", name: "Information & Technology Coalition", countries: ["Belgium", "Denmark", "Estonia", "Italy", "Latvia", "Lithuania", "Luxembourg", "Netherlands"], composition: "Open", scope: "Security and Defence"},
+            {id: 16, date: "2023-12", name: "Maritime Security Coalition", countries: ["Spain"], composition: "Open", scope: "Security and Defence"},
+            {id: 17, date: "2024-01", name: "Artillery Coalition for Ukraine", countries: ["France", "Germany", "Lithuania", "Luxembourg", "Poland", "Spain"], composition: "Open", scope: "Security and Defence"},
+            {id: 18, date: "2024-01", name: "Drone Coalitions for Ukraine", countries: ["Estonia", "Latvia", "Lithuania", "Sweden", "Czechia", "Denmark", "Germany", "Italy", "Netherlands", "Poland"], composition: "Open", scope: "Security and Defence"},
+            {id: 19, date: "2024-02", name: "Integrated Air Missile and Defence Capabilities", countries: ["Belgium", "Denmark", "Germany", "France", "Lithuania", "Greece", "Spain"], composition: "Open", scope: "Security and Defence"},
+            {id: 20, date: "2024-03", name: "Armoured Coalition For Ukraine", countries: ["Germany", "Poland", "Italy", "Sweden"], composition: "Open", scope: "Security and Defence"},
+            {id: 21, date: "2024-04", name: "Immediate Action on Air Defence initiative", countries: ["Denmark", "Germany", "Netherlands", "Romania"], composition: "Open", scope: "Security and Defence"},
+            {id: 22, date: "2024-05", name: "Weimar Agenda for a strong, geopolitical EU", countries: ["France", "Germany", "Poland"], composition: "Exclusive Club", scope: "Security and Defence; Diplomacy and Negotiations"},
+            {id: 23, date: "2024-11", name: "Enhanced cooperation on supporting Ukraine (Nordic-Baltic+France+Poland)", countries: ["France", "Poland", "Latvia", "Lithuania", "Estonia", "Sweden"], composition: "Exclusive Club", scope: "Security and Defence"},
+            {id: 24, date: "2024-11", name: "Enhanced cooperation on supporting Ukraine (Weimar+Spain+Italy)", countries: ["France", "Germany", "Poland", "Italy", "Spain"], composition: "Exclusive Club", scope: "Security and Defence"},
+            {id: 25, date: "2024-11", name: "Enhanced cooperation Nordic-Baltic 8 + Poland", countries: ["Denmark", "Estonia", "Finland", "Latvia", "Lithuania", "Poland", "Sweden"], composition: "Exclusive Club", scope: "Security and Defence"}
+        ];
+
+        let filteredGroups = [...groupsData];
+        let selectedCountryFilter = null;
+        let charts = {};
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeFilters();
+            initializeTabs();
+            renderOverview();
+            renderTimeline();
+            renderCountryAnalysis();
+            renderScopeAnalysis();
+            renderAllGroups();
+        });
+
+        function initializeFilters() {
+            // Populate country filter
+            const countryFilter = document.getElementById('countryFilter');
+            const allCountries = [...new Set(groupsData.flatMap(g => g.countries))].sort();
+            allCountries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country;
+                option.textContent = country;
+                countryFilter.appendChild(option);
+            });
+
+            // Add event listeners
+            document.getElementById('searchInput').addEventListener('input', applyFilters);
+            document.getElementById('dateRangeStart').addEventListener('input', applyFilters);
+            document.getElementById('dateRangeEnd').addEventListener('input', applyFilters);
+            document.getElementById('countryFilter').addEventListener('change', applyFilters);
+            
+            document.querySelectorAll('#scopeFilters input').forEach(cb => {
+                cb.addEventListener('change', applyFilters);
+            });
+            
+            document.querySelectorAll('input[name="composition"]').forEach(radio => {
+                radio.addEventListener('change', applyFilters);
+            });
+        }
+
+        function initializeTabs() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.dataset.tab;
+                    
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(tabName + '-panel').classList.add('active');
+                });
+            });
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const dateStart = parseInt(document.getElementById('dateRangeStart').value);
+            const dateEnd = parseInt(document.getElementById('dateRangeEnd').value);
+            const countryFilter = document.getElementById('countryFilter').value;
+            const compositionFilter = document.querySelector('input[name="composition"]:checked').value;
+            
+            const scopeFilters = [];
+            document.querySelectorAll('#scopeFilters input:checked').forEach(cb => {
+                scopeFilters.push(cb.value);
+            });
+
+            filteredGroups = groupsData.filter(group => {
+                // Search filter
+                if (searchTerm) {
+                    const matchesName = group.name.toLowerCase().includes(searchTerm);
+                    const matchesCountry = group.countries.some(c => c.toLowerCase().includes(searchTerm));
+                    if (!matchesName && !matchesCountry) return false;
+                }
+
+                // Date filter
+                const groupMonths = getMonthsSince2022(group.date);
+                if (groupMonths < dateStart || groupMonths > dateEnd) return false;
+
+                // Country filter
+                if (countryFilter !== 'all' && !group.countries.includes(countryFilter)) {
+                    return false;
+                }
+
+                // Composition filter
+                if (compositionFilter !== 'all' && group.composition !== compositionFilter) {
+                    return false;
+                }
+
+                // Scope filter
+                if (scopeFilters.length > 0) {
+                    const groupScopes = group.scope.split(';').map(s => s.trim());
+                    const hasMatch = groupScopes.some(gs => {
+                        return scopeFilters.some(sf => {
+                            if (sf === 'Energy') return gs.includes('Energy');
+                            return gs === sf;
+                        });
+                    });
+                    if (!hasMatch) return false;
+                }
+
+                return true;
+            });
+
+            updateActiveFiltersCount();
+            renderOverview();
+            renderTimeline();
+            renderCountryAnalysis();
+            renderScopeAnalysis();
+            renderAllGroups();
+        }
+
+        function clearAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('dateRangeStart').value = 0;
+            document.getElementById('dateRangeEnd').value = 34;
+            document.getElementById('countryFilter').value = 'all';
+            document.getElementById('comp-all').checked = true;
+            document.querySelectorAll('#scopeFilters input').forEach(cb => cb.checked = true);
+            selectedCountryFilter = null;
+            applyFilters();
+        }
+
+        function updateActiveFiltersCount() {
+            const totalFiltered = filteredGroups.length;
+            const totalGroups = groupsData.length;
+            document.getElementById('activeFiltersCount').textContent = 
+                `Showing ${totalFiltered} of ${totalGroups} groups`;
+        }
+
+        function getMonthsSince2022(dateStr) {
+            const [year, month] = dateStr.split('-').map(Number);
+            return (year - 2022) * 12 + (month - 2);
+        }
+
+        function formatDate(dateStr) {
+            const [year, month] = dateStr.split('-');
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return `${months[parseInt(month) - 1]} ${year}`;
+        }
+
+        function getScopeBadgeClass(scope) {
+            if (scope.includes('Security and Defence')) return 'scope-security';
+            if (scope.includes('Diplomacy')) return 'scope-diplomacy';
+            if (scope.includes('Energy')) return 'scope-energy';
+            if (scope.includes('Food')) return 'scope-food';
+            if (scope.includes('Human Rights')) return 'scope-human';
+            if (scope.includes('EU Institutional')) return 'scope-reforms';
+            return 'scope-security';
+        }
+
+        function renderOverview() {
+            const uniqueCountries = new Set(filteredGroups.flatMap(g => g.countries));
+            const dateRange = filteredGroups.length > 0 
+                ? `${formatDate(filteredGroups[0].date)} - ${formatDate(filteredGroups[filteredGroups.length - 1].date)}`
+                : 'N/A';
+            
+            const scopeCounts = {};
+            filteredGroups.forEach(group => {
+                const scopes = group.scope.split(';').map(s => s.trim());
+                scopes.forEach(scope => {
+                    const key = scope.includes('Security') ? 'Security and Defence' : scope;
+                    scopeCounts[key] = (scopeCounts[key] || 0) + 1;
+                });
+            });
+            
+            const dominantScope = Object.entries(scopeCounts).sort((a, b) => b[1] - a[1])[0];
+
+            const statsHTML = `
+                <div class="stat-card">
+                    <div class="stat-label">Total Groups</div>
+                    <div class="stat-value">${filteredGroups.length}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Countries Involved</div>
+                    <div class="stat-value">${uniqueCountries.size}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Date Range</div>
+                    <div class="stat-value" style="font-size: var(--font-size-lg);">${dateRange}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Dominant Scope</div>
+                    <div class="stat-value" style="font-size: var(--font-size-base);">${dominantScope ? dominantScope[0] : 'N/A'}</div>
+                    <div style="color: var(--color-text-secondary); font-size: var(--font-size-sm); margin-top: var(--space-4);">
+                        ${dominantScope ? dominantScope[1] + ' groups' : ''}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('statsGrid').innerHTML = statsHTML;
+            renderTimelineChart();
+        }
+
+        function renderTimelineChart() {
+            const ctx = document.getElementById('timelineChart');
+            if (!ctx) return;
+
+            const groupsByMonth = {};
+            filteredGroups.forEach(group => {
+                const date = formatDate(group.date);
+                groupsByMonth[date] = (groupsByMonth[date] || 0) + 1;
+            });
+
+            const labels = Object.keys(groupsByMonth);
+            const data = Object.values(groupsByMonth);
+
+            if (charts.timeline) {
+                charts.timeline.destroy();
+            }
+
+            charts.timeline = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Groups Established',
+                        data: data,
+                        backgroundColor: '#1FB8CD',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timelineGroups');
+            if (filteredGroups.length === 0) {
+                container.innerHTML = '<div class="no-results">No groups match the current filters</div>';
+                return;
+            }
+
+            container.innerHTML = filteredGroups.map(group => createGroupCard(group)).join('');
+        }
+
+        function renderAllGroups() {
+            const container = document.getElementById('allGroups');
+            if (filteredGroups.length === 0) {
+                container.innerHTML = '<div class="no-results">No groups match the current filters</div>';
+                return;
+            }
+
+            container.innerHTML = filteredGroups.map(group => createGroupCard(group)).join('');
+        }
+
+        function createGroupCard(group) {
+            const scopes = group.scope.split(';').map(s => s.trim());
+            const scopeBadges = scopes.map(scope => 
+                `<span class="scope-badge ${getScopeBadgeClass(scope)}">${scope}</span>`
+            ).join('');
+
+            return `
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroupDetails(${group.id})">
+                        <div class="group-title">
+                            <div class="group-name">${group.name}</div>
+                            <div class="group-date">${formatDate(group.date)}</div>
+                        </div>
+                        <span class="expand-icon" id="icon-${group.id}">▼</span>
+                    </div>
+                    <div class="group-meta">
+                        ${scopeBadges}
+                        <span class="composition-badge">${group.composition}</span>
+                    </div>
+                    <div class="group-countries">
+                        ${group.countries.length} countries: ${group.countries.slice(0, 3).join(', ')}${group.countries.length > 3 ? '...' : ''}
+                    </div>
+                    <div class="group-details" id="details-${group.id}">
+                        <h4 style="margin-bottom: var(--space-12); font-size: var(--font-size-base);">Participating Countries</h4>
+                        <div class="countries-list">
+                            ${group.countries.map(c => `<span class="country-tag">${c}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleGroupDetails(groupId) {
+            const details = document.getElementById(`details-${groupId}`);
+            const icon = document.getElementById(`icon-${groupId}`);
+            
+            if (details.classList.contains('visible')) {
+                details.classList.remove('visible');
+                icon.classList.remove('expanded');
+            } else {
+                details.classList.add('visible');
+                icon.classList.add('expanded');
+            }
+        }
+
+        function renderCountryAnalysis() {
+            const countryCounts = {};
+            filteredGroups.forEach(group => {
+                group.countries.forEach(country => {
+                    countryCounts[country] = (countryCounts[country] || 0) + 1;
+                });
+            });
+
+            const sortedCountries = Object.entries(countryCounts).sort((a, b) => b[1] - a[1]);
+            
+            // Render chart
+            const ctx = document.getElementById('countryChart');
+            if (charts.country) {
+                charts.country.destroy();
+            }
+
+            if (sortedCountries.length > 0) {
+                charts.country = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: sortedCountries.map(c => c[0]),
+                        datasets: [{
+                            label: 'Number of Groups',
+                            data: sortedCountries.map(c => c[1]),
+                            backgroundColor: '#1FB8CD',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const country = sortedCountries[index][0];
+                                filterByCountry(country);
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Render bars
+            const maxCount = sortedCountries.length > 0 ? sortedCountries[0][1] : 1;
+            const barsHTML = sortedCountries.map(([country, count]) => `
+                <div class="country-bar" onclick="filterByCountry('${country}')">
+                    <div class="country-bar-header">
+                        <span class="country-name">${country}</span>
+                        <span class="country-count">${count}</span>
+                    </div>
+                    <div class="country-bar-fill" style="width: ${(count / maxCount) * 100}%"></div>
+                </div>
+            `).join('');
+
+            document.getElementById('countryBars').innerHTML = barsHTML;
+        }
+
+        function filterByCountry(country) {
+            document.getElementById('countryFilter').value = country;
+            applyFilters();
+        }
+
+        function renderScopeAnalysis() {
+            const scopeCounts = {};
+            filteredGroups.forEach(group => {
+                const scopes = group.scope.split(';').map(s => s.trim());
+                scopes.forEach(scope => {
+                    let key = scope;
+                    if (scope.includes('Security and Defence')) key = 'Security and Defence';
+                    else if (scope.includes('Diplomacy')) key = 'Diplomacy and Negotiations';
+                    else if (scope.includes('Energy') && !scope.includes('Infrastructure')) key = 'Energy Security';
+                    else if (scope.includes('Energy Infrastructure')) key = 'Energy Infrastructure';
+                    
+                    scopeCounts[key] = (scopeCounts[key] || 0) + 1;
+                });
+            });
+
+            const sortedScopes = Object.entries(scopeCounts).sort((a, b) => b[1] - a[1]);
+
+            // Render chart
+            const ctx = document.getElementById('scopeChart');
+            if (charts.scope) {
+                charts.scope.destroy();
+            }
+
+            if (sortedScopes.length > 0) {
+                const colors = ['#1FB8CD', '#FFC185', '#B4413C', '#ECEBD5', '#5D878F', '#DB4545', '#D2BA4C'];
+                
+                charts.scope = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: sortedScopes.map(s => s[0]),
+                        datasets: [{
+                            data: sortedScopes.map(s => s[1]),
+                            backgroundColor: colors,
+                            borderWidth: 2,
+                            borderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Render scope list
+            const listHTML = sortedScopes.map(([scope, count]) => `
+                <div class="scope-item">
+                    <span class="scope-item-name">${scope}</span>
+                    <span class="scope-item-count">${count}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('scopeList').innerHTML = listHTML;
+        }
+    </script>
+</body>
+</html>
